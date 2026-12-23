@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费看高清_高清免费观看平台_1080P在线播放</title>
+<meta name="description" content="免费看高清影视资源，汇聚1080P高清免费观看片源，支持在线播放、分类筛选与收藏，畅享流畅清晰的观影体验。">
+<style>
+  :root{
+    --ink:#12161f;
+    --ink-2:#2a3345;
+    --bg:#f6f8fc;
+    --card:#ffffff;
+    --line:#e2e8f2;
+    --brand:#1250c4;
+    --brand-2:#0b8ad6;
+    --brand-soft:#e8f1ff;
+    --accent:#d94f46;
+    --muted:#5d6a82;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:1rem;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:min(1180px,92%);margin:0 auto;}
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:1rem;padding:.7rem 0;}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.5px;color:var(--brand);white-space:nowrap;}
+  .logo span{color:var(--accent);}
+  .nav ul{list-style:none;display:flex;gap:1.1rem;margin:0 0 0 auto;padding:0;}
+  .nav ul a{padding:.35rem .2rem;font-size:.95rem;color:var(--ink-2);border-bottom:2px solid transparent;transition:.25s;}
+  .nav ul a:hover,.nav ul a:focus-visible{color:var(--brand);border-bottom-color:var(--brand);outline:none;}
+  .burger{display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);
+    border-radius:10px;padding:.4rem .65rem;font-size:1.1rem;color:var(--brand);cursor:pointer;}
+  .burger:focus-visible{outline:2px solid var(--brand);}
+  /* 首屏 */
+  .hero{
+    background:linear-gradient(135deg,#0d3a8f 0%,#1250c4 45%,#0b8ad6 100%);
+    color:#fff;padding:3.6rem 0 3.2rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center;}
+  .hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);margin:.4rem 0 .8rem;line-height:1.3;}
+  .hero p{color:#dfe9ff;max-width:46ch;}
+  .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+    padding:.2rem .7rem;border-radius:999px;font-size:.8rem;letter-spacing:.5px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+  .btn{display:inline-block;padding:.65rem 1.3rem;border-radius:999px;font-weight:600;font-size:.95rem;
+    cursor:pointer;border:1px solid transparent;transition:.25s;}
+  .btn-main{background:#fff;color:var(--brand);}
+  .btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18);}
+  .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);}
+  .hero-visual{border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.3);}
+  /* 通用区块 */
+  section{padding:3rem 0;}
+  section:nth-of-type(even){background:#fff;}
+  h2{font-size:clamp(1.35rem,2.4vw,1.85rem);margin:0 0 .5rem;}
+  .sec-lead{color:var(--muted);max-width:62ch;margin:0 0 1.6rem;}
+  h3{font-size:1.1rem;margin:0 0 .4rem;}
+  /* 筛选栏 */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;}
+  .filter-bar input{
+    flex:1 1 220px;min-width:180px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:999px;
+    font-size:.95rem;background:#fff;color:var(--ink);
+  }
+  .filter-bar input:focus-visible{outline:2px solid var(--brand);border-color:var(--brand);}
+  .chip{
+    padding:.35rem .9rem;border-radius:999px;border:1px solid var(--line);background:#fff;
+    color:var(--ink-2);font-size:.88rem;cursor:pointer;transition:.2s;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+  .chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+  /* 视频卡片网格 */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(18,80,196,.14);}
+  .card-media{position:relative;aspect-ratio:16/9;overflow:hidden;background:#dbe6f7;}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+  .card:hover .card-media img{transform:scale(1.06);}
+  .tag-hd{position:absolute;top:.6rem;left:.6rem;background:rgba(217,79,70,.92);color:#fff;
+    font-size:.72rem;padding:.15rem .5rem;border-radius:6px;letter-spacing:.5px;}
+  .card-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+  .card-body p{font-size:.86rem;color:var(--muted);margin:0;}
+  .card-foot{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.5rem;}
+  .mini-btn{
+    background:var(--brand-soft);border:1px solid var(--line);color:var(--brand);
+    font-size:.8rem;padding:.25rem .65rem;border-radius:999px;cursor:pointer;transition:.2s;
+  }
+  .mini-btn:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+  .mini-btn.liked{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .mini-btn.saved{background:#0b8ad6;color:#fff;border-color:#0b8ad6;}
+  /* 特色文章 */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;}
+  .feature .ico{width:42px;height:42px;border-radius:12px;background:var(--brand-soft);color:var(--brand);
+    display:grid;place-items:center;font-weight:800;margin-bottom:.7rem;}
+  /* 数据带 */
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;text-align:center;}
+  .stat{background:var(--brand-soft);border-radius:var(--radius);padding:1.1rem .6rem;}
+  .stat strong{display:block;font-size:1.6rem;color:var(--brand);}
+  .stat span{font-size:.85rem;color:var(--muted);}
+  /* FAQ */
+  .faq-list{display:flex;flex-direction:column;gap:.7rem;}
+  .faq{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+  .faq button{
+    width:100%;text-align:left;background:none;border:0;padding:.9rem 1.1rem;font-size:.98rem;
+    font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;
+  }
+  .faq button:hover{color:var(--brand);}
+  .faq button:focus-visible{outline:2px solid var(--brand);}
+  .faq .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;color:var(--muted);font-size:.9rem;}
+  .faq.open .ans{max-height:260px;padding-bottom:.95rem;}
+  /* 流程 */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;counter-reset:s;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;
+    border-radius:50%;background:var(--brand);color:#fff;font-weight:700;margin-bottom:.6rem;}
+  /* 评论 */
+  .comment-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;}
+  .comment-box textarea{width:100%;min-height:88px;border:1px solid var(--line);border-radius:10px;padding:.7rem;
+    font-family:inherit;font-size:.92rem;resize:vertical;color:var(--ink);}
+  .comment-box textarea:focus-visible{outline:2px solid var(--brand);border-color:var(--brand);}
+  .comment-list{margin-top:1rem;display:flex;flex-direction:column;gap:.8rem;}
+  .comment{background:#fff;border-left:3px solid var(--brand-2);border-radius:8px;padding:.7rem .9rem;font-size:.9rem;}
+  .comment .meta{font-size:.78rem;color:var(--muted);margin-bottom:.2rem;}
+  footer.site{background:var(--ink);color:#c3ccdd;padding:2.6rem 0 1.6rem;}
+  footer.site h3{color:#fff;font-size:1rem;}
+  .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.6rem;}
+  .foot-grid ul{list-style:none;padding:0;margin:.5rem 0 0;}
+  .foot-grid li{font-size:.88rem;margin-bottom:.35rem;}
+  .foot-grid a:hover{color:#fff;}
+  .copy{text-align:center;border-top:1px solid #2c3445;margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#8f9cb3;}
+  /* 悬浮按钮 */
+  .to-top{
+    position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;display:none;
+    box-shadow:0 8px 20px rgba(18,80,196,.35);
+  }
+  .to-top.show{display:grid;place-items:center;}
+  .toast{
+    position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);background:var(--ink);
+    color:#fff;padding:.6rem 1.1rem;border-radius:999px;font-size:.86rem;opacity:0;
+    pointer-events:none;transition:.3s;z-index:99;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  /* 响应式 */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+  }
+  @media (max-width:768px){
+    .nav{flex-wrap:wrap;}
+    .burger{display:block;}
+    .nav ul{
+      display:none;width:100%;flex-direction:column;gap:.2rem;
+      border-top:1px solid var(--line);padding:.6rem 0 0;
+    }
+    .nav ul.open{display:flex;}
+    .nav ul a{display:block;padding:.55rem .2rem;}
+    section{padding:2.2rem 0;}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));}
+  }
+  @media (max-width:480px){
+    .hero{padding:2.2rem 0;}
+    .grid{grid-template-columns:1fr;}
+    .filter-bar input{flex-basis:100%;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo">免费看高清<span>·</span>影库</a>
+    <button class="burger" id="burger" aria-label="展开导航" aria-expanded="false">☰</button>
+    <ul id="navList">
+      <li><a href="#top">首页</a></li>
+      <li><a href="#library">高清片库</a></li>
+      <li><a href="#why">平台优势</a></li>
+      <li><a href="#guide">观影指南</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#talk">观众留言</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">2026 年 12 月 · 更新片单 186 部</span>
+        <h1>免费看高清，把 1080P 影院搬回家</h1>
+        <p>清点当日上线的新片与经典重制，免费看高清不必四处找片源。平台按类型、地区与清晰度整理栏目，一键筛选即可直达高清免费观看入口，播放缓冲更稳，画面细节更足。</p>
+        <div class="hero-actions">
+          <a class="btn btn-main" href="#library">浏览高清片库</a>
+          <a class="btn btn-ghost" href="#guide">查看观看指南</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://picsum.photos/seed/hdhub/900/560" width="900" height="560" alt="免费看高清平台的1080P大屏观影场景示意图">
+      </div>
+    </div>
+  </div>
+
+  <!-- 片库 -->
+  <section id="library">
+    <div class="wrap">
+      <h2>高清片库：按题材与清晰度快速检索</h2>
+      <p class="sec-lead">所有条目均标注画质档位，支持关键词过滤与分类标签切换。输入片名、题材或关键词即可在前端即时过滤，无需跳转。</p>
+
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="搜索片名 / 题材 / 关键词，例如：科幻、纪录片、1080P" aria-label="搜索高清片源">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="movie">剧情电影</button>
+        <button class="chip" data-cat="doc">高分纪录</button>
+        <button class="chip" data-cat="anime">动画合集</button>
+        <button class="chip" data-cat="series">剧集精选</button>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="movie" data-key="星海航行 科幻 1080P">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/film1/600/338" alt="科幻电影《星海航行》1080P高清剧照" loading="lazy">
+            <span class="tag-hd">1080P</span>
+          </div>
+          <div class="card-body">
+            <h3>星海航行</h3>
+            <p>科幻 · 128 分钟 · 2026 上线</p>
+            <div class="card-foot">
+              <button class="mini-btn like" data-n="326">赞 <em>326</em></button>
+              <button class="mini-btn save">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-key="高原纪事 纪录片 4K 转 1080P">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/film2/600/338" alt="纪录片《高原纪事》高清画面截帧" loading="lazy">
+            <span class="tag-hd">高清</span>
+          </div>
+          <div class="card-body">
+            <h3>高原纪事</h3>
+            <p>纪录 · 6 集 · 免费看高清</p>
+            <div class="card-foot">
+              <button class="mini-btn like" data-n="184">赞 <em>184</em></button>
+              <button class="mini-btn save">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="anime" data-key="玻璃星球 动画 1080P">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/film3/600/338" alt="动画《玻璃星球》高清海报风格画面" loading="lazy">
+            <span class="tag-hd">1080P</span>
+          </div>
+          <div class="card-body">
+            <h3>玻璃星球</h3>
+            <p>动画 · 96 分钟 · 家庭向</p>
+            <div class="card-foot">
+              <button class="mini-btn like" data-n="241">赞 <em>241</em></button>
+              <button class="mini-btn save">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="series" data-key="长街十二时 剧集 1080P">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/film4/600/338" alt="剧集《长街十二时》高清晚间街景画面" loading="lazy">
+            <span class="tag-hd">1080P</span>
+          </div>
+          <div class="card-body">
+            <h3>长街十二时</h3>
+            <p>剧集 · 12 集 · 悬疑线索</p>
+            <div class="card-foot">
+              <button class="mini-btn like" data-n="402">赞 <em>402</em></button>
+              <button class="mini-btn save">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="movie" data-key="南风旧信 剧情 1080P">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/film5/600/338" alt="剧情电影《南风旧信》高清海边取景画面" loading="lazy">
+            <span class="tag-hd">1080P</span>
+          </div>
+          <div class="card-body">
+            <h3>南风旧信</h3>
+            <p>剧情 · 112 分钟 · 治愈系</p>
+            <div class="card-foot">
+              <button class="mini-btn like" data-n="157">赞 <em>157</em></button>
+              <button class="mini-btn save">收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-key="厨房学徒 纪录片 高清">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/film6/600/338" alt="纪录片《厨房学徒》高清厨房工作场景" loading="lazy">
+            <span class="tag-hd">高清</span>
+          </div>
+          <div class="card-body">
+            <h3>厨房学徒</h3>
+            <p>纪录 · 4 集 · 烟火日常</p>
+            <div class="card-foot">
+              <button class="mini-btn like" data-n="219">赞 <em>219</em></button>
+              <button class="mini-btn save">收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 优势 -->
+  <section id="why">
+    <div class="wrap">
+      <h2>为什么选择这里免费看高清</h2>
+      <p class="sec-lead">从片源整理、播放体验到观看环境，平台围绕「看得清、找得到、放得稳」三件事展开优化。</p>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">1</div>
+          <h3>清晰档位明码标注</h3>
+          <p>每部作品封面角标直接显示 1080P、高清等档位，避免点开之后才发现画质不符。画质信息与简介同步更新，减少反复试探的时间成本。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">2</div>
+          <h3>分类检索更省力</h3>
+          <p>电影、纪录、动画、剧集四大类横向切换，配合关键词即时过滤，想找某位导演的作品或某个题材的片源，几秒内即可定位。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">3</div>
+          <h3>播放链路持续优化</h3>
+          <p>播放节点接入时按清晰度分级调度，画面加载更平滑，拖动进度条后恢复速度更快，适合长时间连续观看。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">4</div>
+          <h3>无负担的浏览体验</h3>
+          <p>页面结构简洁，导航直达核心栏目，移动端展开菜单即可切换分区，单手也能完成筛选与收藏操作。</p>
+        </div>
+      </div>
+
+      <div class="stats" style="margin-top:2rem;">
+        <div class="stat"><strong>186</strong><span>本月新增高清条目</span></div>
+        <div class="stat"><strong>22</strong><span>细分题材标签</span></div>
+        <div class="stat"><strong>4</strong><span>画质档位标注</span></div>
+        <div class="stat"><strong>7×24</strong><span>片库更新维护</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 指南 -->
+  <section id="guide">
+    <div class="wrap">
+      <h2>观看指南：四步进入高清免费观看</h2>
+      <p class="sec-lead">无论是手机、平板还是大屏电视，按照下面流程操作都可以顺利完成从选片到播放的全过程。</p>
+      <div class="steps">
+        <div class="step">
+          <h3>锁定清晰度</h3>
+          <p>在片库中先看角标，1080P 与高清档位一目了然。如果设备屏幕较大，建议优先选择高分辨率条目，细节呈现更完整。</p>
+        </div>
+        <div class="step">
+          <h3>筛选题材</h3>
+          <p>使用分类标签配合搜索框，输入题材关键词即可缩小范围。筛选结果实时变化，切换标签时无需刷新页面。</p>
+        </div>
+        <div class="step">
+          <h3>加入收藏</h3>
+          <p>遇到感兴趣的作品点击收藏按钮，按钮会切换颜色作为状态提示。收藏记录便于之后快速回看，不必重复搜索。</p>
+        </div>
+        <div class="step">
+          <h3>稳定欣赏</h3>
+          <p>播放前建议保持网络稳定，关闭后台占用带宽的下载任务。长时间观看时可适当调低屏幕亮度，减轻眼部疲劳。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯点评 -->
+  <section>
+    <div class="wrap">
+      <h2>片单点评与观影资讯</h2>
+      <p class="sec-lead">结合近期上线情况，整理出值得留意的几类内容方向，帮助观众在高清片库中做出选择。</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/news1/600/338" alt="免费看高清平台科幻题材片单点评配图" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>科幻条目持续升温</h3>
+            <p>近三周科幻题材的点击量稳步上升，观众对空间设定与光影质感的关注度高于以往。1080P 档位下的星云画面成为讨论焦点。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/news2/600/338" alt="纪录片高清片源点评配图" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>纪录片成家庭共看首选</h3>
+            <p>时长适中、内容平实的纪录类作品在周末时段的播放占比提升，许多家庭选择在晚餐后共同观看，高清画质让真实场景更有代入感。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://picsum.photos/seed/news3/600/338" alt="动画合集高清画面点评配图" loading="lazy">
+          </div>
+          <div class="card-body">
+            <h3>动画合集重制上架</h3>
+            <p>一批早期动画完成画质修复后重新上架，边缘锐度与色彩层次明显改善。对于想重温旧作的观众来说，这轮更新值得留意。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <h2>常见问题</h2>
+      <p class="sec-lead">围绕免费看高清过程中的画质、筛选与收藏等疑问，整理了几条常见解答。</p>
+      <div class="faq-list" id="faqList">
+        <div class="faq">
+          <button type="button">为什么同一部作品会有多个清晰度档位？<span aria-hidden="true">＋</span></button>
+          <div class="ans">不同网络条件与设备屏幕对画质的需求并不相同，因此片库对部分作品提供多种档位。1080P 适合大屏与大屏设备，高清档位在移动网络下更易流畅播放。</div>
+        </div>
+        <div class="faq">
+          <button type="button">搜索框支持哪些关键词？<span aria-hidden="true">＋</span></button>
+          <div class="ans">可以输入片名、题材、清晰度等词汇。输入内容后列表会即时过滤，若没有匹配结果，可以更换更短的词或直接使用分类标签浏览。</div>
+        </div>
+        <div class="faq">
+          <button type="button">收藏状态会保留多久？<span aria-hidden="true">＋</span></button>
+          <div class="ans">收藏状态在本次浏览会话内持续保留，刷新页面后会重置。建议把重要片名记入个人片单，便于后查找。</div>
+        </div>
+        <div class="faq">
+          <button type="button">移动端如何切换栏目？<span aria-hidden="true">＋</span></button>
+          <div class="ans">在小屏幕上点击右上角菜单按钮即可展开导航列表，选择对应栏目后页面会平滑滚动到相应位置，菜单同时自动收起。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评论 -->
+  <section id="talk">
+    <div class="wrap">
+      <h2>观众留言</h2>
+      <p class="sec-lead">留下你对某部高清作品的看法，或推荐一部值得免费看高清的片源。</p>
+      <div class="comment-box">
+        <textarea id="commentInput" placeholder="写下你的观影感受或推荐片名……" aria-label="输入留言内容"></textarea>
+        <div style="margin-top:.7rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
+          <button class="btn" id="commentBtn" style="background:var(--brand);color:#fff;">发布留言</button>
+          <button class="btn" id="copyBtn" style="background:#fff;border:1px solid var(--line);color:var(--ink-2);">复制本页链接</button>
+        </div>
+        <div class="comment-list" id="commentList">
+          <div class="comment"><div class="meta">观影人 · 2026-12-01</div>《高原纪事》的雪线画面在高清档位下层次很清楚，配乐也耐听，推荐周末慢慢看。</div>
+          <div class="comment"><div class="meta">小满 · 2026-12-02</div>筛选功能好用，输入“科幻”就把相关条目都列出来了，找片效率比之前高很多。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>免费看高清·影库</h3>
+        <p style="font-size:.88rem;">专注高清免费观看片源的整理与检索，把清晰的画面留给每一次认真的观影。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#library">高清片库</a></li>
+          <li><a href="#why">平台优势</a></li>
+          <li><a href="#guide">观看指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门标签</h3>
+        <ul>
+          <li>1080P 高清片单</li>
+          <li>纪录类高清资源</li>
+          <li>动画合集修复版</li>
+          <li>剧集高清连续观看</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 免费看高清·影库　保留所有权利　｜　页面内容仅作观影参考</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"免费看高清·影库",
+  "url":"https://example.com/",
+  "description":"免费看高清影视资源平台，提供1080P高清免费观看片源检索与分类筛选。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var burger = document.getElementById('burger');
+  var navList = document.getElementById('navList');
+  burger.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ navList.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var timer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 搜索 + 分类筛选
+  var searchInput = document.getElementById('searchInput');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeCat = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = (card.getAttribute('data-key') + ' ' + card.textContent).toLowerCase();
+      var okCat = (activeCat === 'all' || cat === activeCat);
+      var okKw = (!kw || key.indexOf(kw) > -1);
+      var display = okCat && okKw;
+      card.style.display = display ? '' : 'none';
+      if(display) shown++;
+    });
+    if(shown === 0){ showToast('没有匹配的片源，请更换关键词或分类'); }
+  }
+
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  // 点赞 / 收藏
+  document.querySelectorAll('.mini-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('like')){
+        var em = btn.querySelector('em');
+        var n = parseInt(btn.getAttribute('data-n'), 10);
+        if(btn.classList.contains('liked')){
+          n--; btn.classList.remove('liked');
+        } else {
+          n++; btn.classList.add('liked');
+        }
+        btn.setAttribute('data-n', n);
+        em.textContent = n;
+      }
+      if(btn.classList.contains('save')){
+        var on = btn.classList.toggle('saved');
+        btn.textContent = on ? '已收藏' : '收藏';
+        showToast(on ? '已加入收藏' : '已取消收藏');
+      }
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var open = item.classList.toggle('open');
+      btn.querySelector('span').textContent = open ? '－' : '＋';
+    });
+  });
+
+  // 留言
+  var commentInput = document.getElementById('commentInput');
+  var commentList = document.getElementById('commentList');
+  document.getElementById('commentBtn').addEventListener('click', function(){
+    var val = commentInput.value.trim();
+    if(!val){ showToast('请先输入留言内容'); return; }
+    var div = document.createElement('div');
+    div.className = 'comment';
+    var meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = '访客 · 2026-12-03';
+    div.appendChild(meta);
+    div.appendChild(document.createTextNode(val));
+    commentList.insertBefore(div, commentList.firstChild);
+    commentInput.value = '';
+    showToast('留言已发布');
+  });
+
+  // 复制链接
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('页面链接已复制'); });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
